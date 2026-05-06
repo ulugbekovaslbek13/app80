@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>GitHub Finder</title>
+
+<style>
+body {
+  background: #0f172a;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 40px;
+}
+
+input {
+  padding: 10px;
+  width: 250px;
+  border: none;
+  border-radius: 5px;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: #38bdf8;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.card {
+  background: #1e293b;
+  width: 300px;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 10px;
+}
+img {
+  width: 80px;
+  border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>👤 GitHub Profile Finder</h1>
+
+<input id="username" placeholder="GitHub username">
+<button onclick="getUser()">Search</button>
+
+<div id="result"></div>
+
+<script>
+async function getUser() {
+  const username = document.getElementById("username").value;
+
+  if (!username) return;
+
+  const res = await fetch(`https://api.github.com/users/${username}`);
+  const data = await res.json();
+
+  if (data.message) {
+    document.getElementById("result").innerHTML = "User not found ❌";
+    return;
+  }
+
+  document.getElementById("result").innerHTML = `
+    <div class="card">
+      <img src="${data.avatar_url}">
+      <h2>${data.login}</h2>
+      <p>Repos: ${data.public_repos}</p>
+      <p>Followers: ${data.followers}</p>
+      <a href="${data.html_url}" target="_blank">View Profile</a>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
